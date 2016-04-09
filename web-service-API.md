@@ -20,4 +20,33 @@
 Пример: http://www.statist.ru/day_statistic?site=lenta.ru&query_string=Medvedev&start_date=2016-04-02&end_date=2016-04-07
 * **response format:** массив, включающий в себя объекты/hash c ключами rank, date. Последний hash в массиве содержит один ключ total_rank.  
 Пример ответа: [{rank: 100, date: "2016-04-02T12:40:12"}, {rank: 100, date: "2016-04-02T12:40:12"}, {}, ... {total_rank: 150}]  
-Пример ответа, если в запросе была ошибка: [{error: "error_message"}]
+Пример ответа, если в запросе была ошибка: [{error: "error_message"}]  
+
+## API администратора
+  + **Добавление в таблицу**  
+    **url:** POST /persons, /sites, /persons/{person_id}/keywords  
+    Пример:  
+    http://www.statist.ru/site, http://www.statist.ru/persons/1/keywords
+    **response format:** надо определиться  
+  + **Редактирование элемента таблицы**  
+    **url:** PATCH /persons/{persons_id}, /sites/{site_id}, /persons/{person_id}/keywords/{keyword_id}  
+    Пример:  
+    http://www.statist.ru/persons/1, http://www.statist.ru/persons/2/keywords/3  
+    **response format:** надо определиться  
+  + **Удаление элемента таблицы**  
+    **url:** DELETE /persons/{persons_id}, /sites/{site_id}, /persons/{person_id}/keywords/{keyword_id}  
+    http://www.statist.ru/persons/1, http://www.statist.ru/persons/2/keywords/3  
+    **response format:** надо определиться
+  + **Получение коллекции**
+    **url:** GET /persons, /sites, /persons/{person_id}/keywords  
+    Пример: http://www.statist.ru/site, http://www.statist.ru/persons/1/keywords  
+    **response format:** Массив, содержащий hash/объекты с ключами id, name, created_at, updated_at (person_id у keywords)
+    Пример: [{"id":1,"name":"rambler.ru","created_at":"2016-04-06T15:53:46.000Z","updated_at":"2016-04-06T15:53:46.000Z"},{"id":2,"name":"lenta.ru","created_at":"2016-04-06T15:53:52.000Z","updated_at":"2016-04-06T15:53:52.000Z"}]   
+  + **Формат ошибок**  
+Массив, содержащий hash c ключом error, который в свою очередь включает в себя ключи с именами колонок таблиц не прошедших валидацию или с именем таблицы.  
+  Пример:  
+  [{"error":{"persons":  ["person not found"] }]    - POST /persons/1000/keywords ,  
+  [{"error":{"person_id":["can't be blank"]   }}]   - PATCH /persons/1/keywords,  
+  [{"error":{"name":["can't be blank"]}}]           - PATCH /sites
+  
+    
