@@ -26,21 +26,24 @@
   + **Добавление в таблицу**  
     **url:** POST /persons, /sites, /persons/{person_id}/keywords  
     Пример:  
-    http://www.statist.ru/site, http://www.statist.ru/persons/1/keywords
-    **response format:** надо определиться  
+    http://www.statist.ru/site, http://www.statist.ru/persons/1/keywords  
+    **response format:** Массив, содержащий hash/объекты всех строк таблицы с ключами id, name, person_id(только в таблице keywords). Ключей created_at и updated_at может не быть.  
+    Пример: [{"id":32,"name":"nnm.me","created_at":"2016-04-09T15:59:48.000Z","updated_at":"2016-04-09T15:59:48.000Z"},{"id":42,"name":"geekbrains","created_at":null,"updated_at":null}]
   + **Редактирование элемента таблицы**  
     **url:** PATCH /persons/{persons_id}, /sites/{site_id}, /persons/{person_id}/keywords/{keyword_id}  
     Пример:  
-    http://www.statist.ru/persons/1, http://www.statist.ru/persons/2/keywords/3  
-    **response format:** надо определиться  
+    http://www.statist.ru/persons/1, http://www.statist.ru/persons/2/keywords/3      
+    **response format:** Массив, содержащий hash/объекты всех строк таблицы с ключами id, name, person_id(только в таблице keywords). Ключей created_at и updated_at может не быть.   
+    Пример:  [{"id":2,"name":"Putin","created_at":"2016-04-10T07:02:27.000Z","updated_at":"2016-04-10T07:02:27.000Z"},{"id":12,"name":"Medvedev","created_at":"2016-04-10T07:02:34.000Z","updated_at":"2016-04-10T07:02:34.000Z"}]
   + **Удаление элемента таблицы**  
     **url:** DELETE /persons/{persons_id}, /sites/{site_id}, /persons/{person_id}/keywords/{keyword_id}  
     http://www.statist.ru/persons/1, http://www.statist.ru/persons/2/keywords/3  
-    **response format:** надо определиться
+    **response format:** Массив, содержащий hash/объекты всех строк таблицы с ключами id, name, person_id(только в таблице keywords). Ключей created_at и updated_at может не быть.  
+Пример:  [{"id":2,"name":"Putin","created_at":"2016-04-10T07:02:27.000Z","updated_at":"2016-04-10T07:02:27.000Z"},{"id":12,"name":"Medvedev","created_at":"2016-04-10T07:02:34.000Z","updated_at":"2016-04-10T07:02:34.000Z"}]
   + **Получение коллекции**
     **url:** GET /persons, /sites, /persons/{person_id}/keywords  
     Пример: http://www.statist.ru/site, http://www.statist.ru/persons/1/keywords  
-    **response format:** Массив, содержащий hash/объекты с ключами id, name, created_at, updated_at (person_id у keywords)
+    **response format:** Массив, содержащий hash/объекты всех строк таблицы с ключами id, name, person_id(только в таблице keywords). Ключей created_at и updated_at может не быть.  
     Пример: [{"id":1,"name":"rambler.ru","created_at":"2016-04-06T15:53:46.000Z","updated_at":"2016-04-06T15:53:46.000Z"},{"id":2,"name":"lenta.ru","created_at":"2016-04-06T15:53:52.000Z","updated_at":"2016-04-06T15:53:52.000Z"}]   
   + **Формат ошибок**  
 Массив, содержащий hash c ключом error, который в свою очередь включает в себя ключи с именами колонок таблиц не прошедших валидацию или с именем таблицы.  
