@@ -1,5 +1,5 @@
 ## API пользователя
-
+Адрес web-service: https://aqueous-tundra-17545.herokuapp.com  
 Все ответы сервера в формате JSON. 
  
 ### Просмотр общей статистики  
