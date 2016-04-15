@@ -1,6 +1,26 @@
 ## API пользователя
 Адрес web-service: https://aqueous-tundra-17545.herokuapp.com  
-Все ответы сервера в формате JSON. 
+Все ответы сервера в формате JSON.
+
+***
+## NEW!  
+Во всех запросах кроме регистрации пользователя должны присутствовать 2 ключа: uid, token.
+В GET,DELETE запросах они передаются как параметры запроса. В POST, PATCH передаются в теле запроса со всеми остальными параметрами.  
+  **uid** - id пользователя.  
+  **token** - md5 хэш пароля.  
+  Пример: GET /sites http://www.statist.ru/total_statisticsite=lenta.ru&uid=1&token=5c9759bc924a2e9ccfa64afge7b0668f   
+Пример: POST /sites http://www.statist.ru/total_statistic?site=rambler (они в теле запроса вместе с ключами name, url)  
+  Пример ошибок:    
+[{error: ["Authentication error!"]}] - пользователь не авторизовался.   
+[{error: ["Permission error!"]}] - у пользователя нет прав.
+
+Новое в запросах:  
+  * У таблицы keywords добавилось два ключа: user_2 и distance. 
+  * У таблиц persons и sites добавился **обязательный** ключ user_id. Передается в теле запроса со всеми остальными параметрами. 
+  * В POST запросе к таблице sites должен присутствовать **обязательный** ключ - url. В PATCH запросе он не обязателен. Передается в теле запроса со всеми остальными параметрами.
+
+***
+ 
  
 ### Просмотр общей статистики  
 * **url:** GET /total_statistic
@@ -53,3 +73,4 @@
   [{"error":{"name":["can't be blank"]}}]           - PATCH /sites
   
     
+***
