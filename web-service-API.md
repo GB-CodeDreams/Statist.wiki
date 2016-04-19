@@ -48,7 +48,7 @@
   + **Добавление в таблицу**  
     * **url:** POST /persons, /sites, /persons/{person_id}/keywords  
     * **body** Описаны параметры для разных таблиц.Тело запроса должно содержать следующие параметры:
-     * users:  username, password, token  
+     * users:  username, password(длина не менее 6 символов), token  
      * sites: name, url, user_id, token  
      * persons: name, user_id, token  
      * keywords: name, name2(не обязательно), distance(не обязательно), person_id, token  
@@ -91,7 +91,7 @@
     * **url** POST /signin
     * **body** 
       * username
-      * password (не менее 6 символов)
+      * password
     * **response format:**
       Массив, содержащий хэш/объект с ключом token
       Пример: [{"token":"9a82a3ca5d5b5fb6b5545ae143fe9022"}]   
