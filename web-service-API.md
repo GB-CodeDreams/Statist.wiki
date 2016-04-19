@@ -8,7 +8,7 @@
 В GET,DELETE запросах он передается как параметр запроса. В POST, PATCH передается в теле запроса со всеми остальными параметрами.  
   **token** - md5 хэш(userpassword + salt + username).  
   Пример: GET /sites http://www.statist.ru/total_statisticsite=lenta.ru&token=5c9759bc924a2e9ccfa64afge7b0668f   
-Пример: POST /sites http://www.statist.ru/total_statistic?site=rambler (токен в теле запроса вместе с ключами name, url)  
+Пример: POST /sites http://www.statist.ru/total_statistic?site=rambler (токен в теле запроса вместе с ключами name, url, user_id)  
   Пример ошибок:    
 [{error: ["Authentication error!"]}] - пользователь не авторизовался.   
 [{error: ["Permission error!"]}] - у пользователя нет прав.
