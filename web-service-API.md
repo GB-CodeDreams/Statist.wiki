@@ -49,8 +49,8 @@
     * **url:** POST /persons, /sites, /persons/{person_id}/keywords  
     * **body** Описаны параметры для разных таблиц.Тело запроса должно содержать следующие параметры:
      * users:  username, password, token  
-     * sites: token, name, url, user_id, token  
-     * persons: name, token, user_id, token  
+     * sites: name, url, user_id, token  
+     * persons: name, user_id, token  
      * keywords: name, name2(не обязательно), distance(не обязательно), person_id, token  
       Пример: http://www.statist.ru/site, http://www.statist.ru/persons/1/keywords. 
     * **response format**
@@ -62,8 +62,8 @@
       Пример: http://www.statist.ru/persons/1, http://www.statist.ru/persons/2/keywords/3   
     * **body** Описаны параметры для разных таблиц.Тело запроса должно содержать следующие параметры:  
       * users:  username, password, token  
-      * sites: token, name, url, user_id, token  
-      * persons: name, token, user_id, token  
+      * sites:  name, url, user_id, token  
+      * persons: name,user_id, token  
       * keywords: name, name2(не обязательно), distance(не обязательно), person_id, token   
     * **response format:**   
       * Для администратора: Массив, содержащий hash/объекты всех строк таблицы.
