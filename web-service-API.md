@@ -64,7 +64,7 @@
       * users:  username, password, token  
       * sites:  name, url, user_id, token  
       * persons: name,user_id, token  
-      * keywords: name, name2(не обязательно), distance(не обязательно), person_id, token   
+      * keywords: name, name_2(не обязательно), distance(не обязательно), person_id, token   
     * **response format:**   
       * Для администратора: Массив, содержащий hash/объекты всех строк таблицы.
       * Для пользователя: Массив, содержащий hash/объекты всех строк таблицы, принадлежащих данному пользователю.   
