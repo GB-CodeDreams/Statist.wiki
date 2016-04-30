@@ -79,7 +79,7 @@
       * Для пользователя: Массив, содержащий hash/объекты всех строк таблицы, принадлежащих данному пользователю.
 Пример:  [{"id":2,"name":"Putin","created_at":"2016-04-10T07:02:27.000Z","updated_at":"2016-04-10T07:02:27.000Z"},{"id":12,"name":"Medvedev","created_at":"2016-04-10T07:02:34.000Z","updated_at":"2016-04-10T07:02:34.000Z"}]
   + **Получение коллекции**
-    * **url:** GET /persons, /sites, /persons/{person_id}/keywords
+    * **url:** GET /persons, /sites, /persons/{person_id}/keywords, /users(только для администратора)
       * **params**
         * token  
           Пример: http://www.statist.ru/site?token=tvgtryetrytg5y5uytr6uuhythu, http://www.statist.ru/persons/1/keywords?token=tvgtryetrytg5y5uytr6uuhythu  
@@ -94,7 +94,12 @@
       * password
     * **response format:**
       Массив, содержащий хэш/объект с ключом token
-      Пример: [{"token":"9a82a3ca5d5b5fb6b5545ae143fe9022", "id": 2, "username": "user"}]   
+      Пример: [{"token":"9a82a3ca5d5b5fb6b5545ae143fe9022", "id": 2, "username": "user"}]
+  + **Восстановление пароля**  
+    На почту придет новый пароль.
+    * **url** POST /restore_password
+    * **body**
+      * username   
   + **Формат ошибок**  
 Массив, содержащий hash c ключом error, который в свою очередь включает в себя ключи с именами колонок таблиц не прошедших валидацию или с именем таблицы.  
   Пример:  
